@@ -1,0 +1,4 @@
+image: crystallang/crystal:latest
+
+test:
+  command: crystal spec
