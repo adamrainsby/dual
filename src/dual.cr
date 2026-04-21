@@ -33,7 +33,7 @@ module Dual
     end
 
     def **(power : Float64)
-      Dual::Number.new(real ** power, power * (real ** (power - 1)))
+      Dual::Number.new(real ** power, power * (real ** (power - 1)) * dual)
     end
   end
 end
