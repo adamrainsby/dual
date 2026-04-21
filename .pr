@@ -1,0 +1,17 @@
+Fix dual exponentiation derivatives and replace placeholder specs
+
+## What changed
+
+- fixed `Dual::Number#**` so the dual component follows the power rule for `a + bε`, including the existing dual coefficient
+- replaced the generated placeholder spec with coverage for addition, subtraction, multiplication, integer interoperability, and exponentiation
+- filled in the README usage and development sections so the project no longer ships with scaffold TODOs
+
+## Why
+
+The previous exponentiation implementation only returned `n * a^(n-1)` for the dual part, which is only correct when the incoming dual coefficient is `1`. That breaks the core automatic-differentiation behavior this library is meant to provide.
+
+The repository also still contained the default failing spec from project generation, so there was no executable proof that the supported operations worked. The new examples cover the existing API surface without expanding it.
+
+## Reviewer notes
+
+The functional change is intentionally narrow: only the dual term in `#**` changed. The rest of the work is test and documentation cleanup to finish the unfinished scaffold left in the repo.

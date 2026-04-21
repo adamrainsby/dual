@@ -16,13 +16,27 @@ dependencies:
 
 ```crystal
 require "dual"
-```
 
-TODO: Write usage instructions here
+x = Dual::Number.new(3.0, 1.0)
+y = Dual::Number.new(2.0, 4.0)
+
+sum = x + y
+# => Dual::Number(@real=5.0, @dual=5.0)
+
+product = x * y
+# => Dual::Number(@real=6.0, @dual=14.0)
+
+squared = x ** 2.0
+# => Dual::Number(@real=9.0, @dual=6.0)
+```
 
 ## Development
 
-TODO: Write development instructions here
+Install dependencies with `shards install`, then run the test suite:
+
+```bash
+crystal spec
+```
 
 ## Contributing
 
